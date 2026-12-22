@@ -1,7 +1,8 @@
 #!/bin/sh
 # Links the skills named in project-skills.txt into <project>/.claude/skills/
 # and adds each link to the project's .git/info/exclude (never to .gitignore).
-# An existing entry with the same name is left alone, with a warning.
+# An existing entry with the same name is left alone, with a warning, and is
+# not excluded.
 #
 # Usage: scripts/link-project-skills.sh PROJECT_FOLDER
 set -eu
@@ -13,8 +14,10 @@ main() {
     exclude_file=$(git_exclude_file_of "$project")
     mkdir -p "$project/.claude/skills" "$(dirname "$exclude_file")"
     listed_skills "$repo/project-skills.txt" | while read -r skill_path; do
-        link_skill "$repo/$skill_path" "$project/.claude/skills"
-        exclude_once "/.claude/skills/$(basename "$skill_path")" "$exclude_file"
+        name=$(basename "$skill_path")
+        if link_skill "$repo/$skill_path" "$project/.claude/skills"; then
+            exclude_once "/.claude/skills/$name" "$exclude_file"
+        fi
     done
 }
 
@@ -31,6 +34,8 @@ listed_skills() {
     grep -v -e '^[[:space:]]*#' -e '^[[:space:]]*$' "$1"
 }
 
+# Succeeds when the entry is a link to the skill (made now or already right);
+# fails when an existing entry was left alone.
 link_skill() {
     source=$1
     link="$2/$(basename "$source")"
@@ -40,7 +45,7 @@ link_skill() {
     fi
     if [ -e "$link" ] || [ -L "$link" ]; then
         warn "Left alone, as it already exists: $link"
-        return 0
+        return 1
     fi
     ln -s "$source" "$link"
     echo "Linked $link"

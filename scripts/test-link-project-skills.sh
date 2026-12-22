@@ -58,6 +58,8 @@ it_leaves_an_existing_entry_alone_and_warns() {
     "$script" p >/dev/null 2>err || die "failed"
     [ "$(cat p/.claude/skills/tdd/SKILL.md)" = mine ] || die "existing tdd was changed"
     grep -qx "Warning: Left alone, as it already exists: $PWD/p/.claude/skills/tdd" err || die "no warning: $(cat err)"
+    ! grep -qx '/.claude/skills/tdd' p/.git/info/exclude || die "the left-alone tdd was excluded"
+    grep -qx '/.claude/skills/grilling' p/.git/info/exclude || die "grilling not excluded"
 }
 
 it_works_in_a_linked_worktree() {
