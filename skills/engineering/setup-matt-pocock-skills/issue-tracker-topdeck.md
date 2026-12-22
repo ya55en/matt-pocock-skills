@@ -80,6 +80,7 @@ Moving between roles:
 - back to `needs-triage`: `topdeck tag I<n> --add need-triage --remove need-info --me <id>`;
 - to `ready-for-agent` or `ready-for-human`: `topdeck tag I<n> --remove need-triage --remove need-info --me <id>`, then `topdeck taker I<n> agent --me <id>` (or `person`), then `topdeck status I<n> ready --me <id>`;
 - to `wontfix`: as in **Reject** above;
+- reviving a `wontfix` issue: `topdeck status I<n> draft --me <id>`, then `topdeck tag I<n> --remove wontfix --add need-triage --me <id>`, since a revived issue keeps its tags;
 - the category: `topdeck tag I<n> --add bug --me <id>` or `--add feat`.
 
 ## Out of scope
@@ -87,7 +88,8 @@ Moving between roles:
 The out-of-scope knowledge base is the documents tagged `oo-scope`, one per concept, related to the issues that asked for it. It replaces `.out-of-scope/*.md`.
 
 - Find: `topdeck list docs --tag oo-scope --me <id>`, or `topdeck search <words> --kind document --tag oo-scope --me <id>`.
-- Write: `topdeck new doc "<concept>" --tag oo-scope --body-file <file> --me <id>`, then relate it: `topdeck docs D<n> --add I<n> --me <id>`.
+- Write: `topdeck new doc "<concept>" --tag oo-scope --body-file <file> --me <id>`, then relate each issue that asks for it: `topdeck docs I<n> --add D<n> --me <id>`.
+- Withdraw, when the maintainer reconsiders: `topdeck archive D<n> --me <id>`. An archived document is left out of `list docs` and of `search` unless `--archived` is given.
 
 ## Committing
 

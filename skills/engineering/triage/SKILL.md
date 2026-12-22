@@ -20,6 +20,9 @@ Every comment or issue posted to the issue tracker during triage **must** start 
 
 - [AGENT-BRIEF.md](AGENT-BRIEF.md): how to write durable agent briefs
 - [OUT-OF-SCOPE.md](OUT-OF-SCOPE.md): how the `.out-of-scope/` knowledge base works
+- [TOPDECK.md](TOPDECK.md): triage on topdeck, the out-of-scope knowledge base included
+
+The project is on topdeck if `docs/agents/issue-tracker.md` starts with `# Issue tracker: topdeck`, or `topdeck.toml` or `db/topdeck.db` is at the repo root. On topdeck, read [TOPDECK.md](TOPDECK.md).
 
 ## Roles
 

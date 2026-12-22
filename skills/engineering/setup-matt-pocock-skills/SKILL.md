@@ -26,7 +26,7 @@ Look at the current repo to understand its starting state. Read whatever exists;
 - `docs/adr/` and any `src/*/docs/adr/` directories
 - `docs/agents/`: does this skill's prior output already exist?
 - `.scratch/`: a sign that a local-markdown issue tracker convention is already in use
-- `topdeck.toml` or `db/topdeck.db` at the repo root: a sign that topdeck is in use. Only if one is found, run `topdeck info` to confirm it.
+- Is this project on topdeck? The project is on topdeck if `docs/agents/issue-tracker.md` starts with `# Issue tracker: topdeck`, or `topdeck.toml` or `db/topdeck.db` is at the repo root. Only if so, run `topdeck info` to confirm it.
 - Is the `triage` skill installed? (a `triage` skill folder alongside this one, or `triage` in your available skills.) This decides whether Section B runs at all, except on topdeck.
 - [Bounded contexts](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense. Almost every repo has just one.
 
