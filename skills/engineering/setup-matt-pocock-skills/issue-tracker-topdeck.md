@@ -9,7 +9,7 @@ In the commands below, `<id>` is your agent ID, `<reviewer-id>` the reviewer's o
 - **Join once per agent.** `topdeck join --as agent/<role>/<model>`, for example `topdeck join --as agent/coder/opus55`, prints your agent ID. Give `--me <id>` on every command that reads or changes issues, documents and comments. The project commands (`init`, `import`, `export`, `ui`, `alias`) take none. Your shell keeps no variables between commands, so write the ID out each time.
 - **A sub-agent joins on its own**, with its own role and model, and uses its own ID, never its parent's.
 - **A supervisor joins with the role `supervisor`**: `topdeck join --as agent/supervisor/<model>`. Of the agents, only a supervisor may release an issue another agent holds (`topdeck release I<n> --me <id>`).
-- **Leave when your work is finished**: `topdeck leave --me <id>`. It is refused while you hold an issue. An issue cannot be sent back to an agent that has left, so a worker leaves only once its issue is `done`.
+- **Leave when your work is finished**: `topdeck leave --me <id>`. It is refused while you hold an issue. An issue cannot be sent back to an agent that has left, so a worker leaves only once its issue is `done`. If it left earlier, the issue can only go back to `ready`, for another worker (Correct).
 - Inside an agent harness every write is an agent's, and a person's identity is refused. A person writes only from their own terminal.
 
 ## References
@@ -51,7 +51,7 @@ Refer to entries as `I12` (issue), `D31` (document) and `C245` (comment), in com
 - **Give up**: `topdeck release I<n> --me <id>` makes it `ready` again.
 - **Finish**: a worker always finishes with `topdeck status I<n> review --me <id>`, and never moves its own issue to `done`, even though topdeck would let it go straight from `in-progress` to `done`.
 - **Approve**: `topdeck status I<n> done --me <reviewer-id>`. Only the reviewer or the supervisor does this.
-- **Correct**: `topdeck send-back I<n> --me <reviewer-id>` returns it to `in-progress` under its worker, who fixes it and moves it to `review` again.
+- **Correct**: `topdeck send-back I<n> --me <reviewer-id>` returns it to `in-progress` under its worker, who fixes it and moves it to `review` again. If the worker has left, `topdeck status I<n> ready --me <reviewer-id>` puts it back for another worker to take. The worker itself can make neither move.
 - **Reject** (`wontfix`):
 
   ```

@@ -26,8 +26,8 @@ Correct (Taking and closing) returns the ticket to the same sub-agent. Then send
 
 If the sub-agent that works on `I<n>` has died, or can no longer be reached:
 
-1. If `I<n>` is in `review`, send it back first (`topdeck send-back I<n> --me <sup-id>`): only an `in-progress` ticket can be released.
-2. Release it: `topdeck release I<n> --me <sup-id>`. topdeck warns if the agent's process looks alive. If it is in fact still working, ask it to stop instead.
+1. If `I<n>` is in `review`, move it back to `ready`: `topdeck status I<n> ready --me <sup-id>`. Skip step 2.
+2. If it is `in-progress`, release it: `topdeck release I<n> --me <sup-id>`. topdeck warns if the agent's process looks alive. If it is in fact still working, ask it to stop instead.
 3. Start a **new** sub-agent for the ticket, with the prompt below and what the old one had done. It joins and takes `I<n>` as usual.
 4. The dead agent cannot leave. Name it, with its ID, in the ticket's report.
 
@@ -36,7 +36,7 @@ If the sub-agent that works on `I<n>` has died, or can no longer be reached:
 In this order:
 
 1. Run the checks of "Hand over and check" again. Approve only if they hold: Approve (Taking and closing), with `<sup-id>`.
-2. Tell the sub-agent (SendMessage) that the ticket is done and it may leave (Identity). Wait until it confirms, or until `topdeck list agents --me <sup-id>` shows it as left. It must not leave earlier: a ticket cannot be sent back to an agent that has left.
+2. Tell the sub-agent (SendMessage) that the ticket is done and it may leave (Identity). Wait until it confirms, or until `topdeck list agents --me <sup-id>` shows it as left. It must not leave earlier: a ticket cannot be sent back to an agent that has left. It could only go back to `ready` for a new sub-agent, which would lose the one that knows the work.
 3. Post the report on the issue: `topdeck comment I<n> --body-file ./tmp/task-NN-report.md --me <sup-id>`. This is required: the comment is the only record of who approved the ticket and what the review found.
 4. Export and commit (Committing): `db/export/` goes into the ticket's commit.
 
