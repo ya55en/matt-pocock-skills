@@ -1,0 +1,17 @@
+# The skills a project gets: one path in this repository per line.
+# Read by scripts/link-project-skills.sh and by topdeck's `init --add-matt-skills`.
+skills/engineering/setup-matt-pocock-skills
+skills/engineering/code-review
+skills/engineering/improve-codebase-architecture
+skills/engineering/domain-modeling
+skills/engineering/implement
+skills/engineering/to-tickets
+skills/engineering/codebase-design
+skills/engineering/tdd
+skills/engineering/triage
+skills/engineering/diagnosing-bugs
+skills/engineering/grill-with-docs
+skills/engineering/to-spec
+skills/productivity/grilling
+skills/productivity/handoff
+skills/personal/supervise-tickets
